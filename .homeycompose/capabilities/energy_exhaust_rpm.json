@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Exhaust fan",
+    "nl": "Afvoerventilator"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "decimals": 0,
+  "units": {
+    "en": "rpm",
+    "nl": "rpm"
+  },
+  "icon": "/assets/capabilities/energy_exhaust_rpm.svg"
+}

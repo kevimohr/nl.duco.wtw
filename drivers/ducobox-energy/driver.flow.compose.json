@@ -1,0 +1,94 @@
+{
+  "conditions": [
+    {
+      "id": "ducobox-energy__filter_below",
+      "title": {
+        "en": "Remaining filter time !{{is|is not}} at or below [[limit]]",
+        "nl": "Resterende filtertijd !{{is|is niet}} maximaal [[limit]]"
+      },
+      "args": [
+        {
+          "name": "limit",
+          "type": "number",
+          "min": 0,
+          "max": 9999,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "ducobox-energy__moisture_above",
+      "title": {
+        "en": "Internal humidity sensor !{{is|is not}} above [[limit]]",
+        "nl": "Interne vochtsensor !{{is|is niet}} hoger dan [[limit]]"
+      },
+      "args": [
+        {
+          "name": "limit",
+          "type": "number"
+        }
+      ],
+      "titleFormatted": {
+        "en": "Internal humidity sensor !{{is|is not}} above [[limit]]",
+        "nl": "Interne vochtsensor !{{is|is niet}} hoger dan [[limit]]"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "ducobox-energy__set_override",
+      "title": {
+        "en": "Set central ventilation",
+        "nl": "Stel centrale ventilatie in"
+      },
+      "titleFormatted": {
+        "en": "Set central ventilation to [[level]] %",
+        "nl": "Stel centrale ventilatie in op [[level]] %"
+      },
+      "args": [
+        {
+          "name": "level",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "ducobox-energy__restore_auto",
+      "title": {
+        "en": "Restore automatic central ventilation",
+        "nl": "Herstel automatische centrale ventilatie"
+      },
+      "args": []
+    }
+  ],
+  "triggers": [
+    {
+      "id": "ducobox-energy__moisture_changed",
+      "title": {
+        "en": "Internal humidity sensor changed",
+        "nl": "Interne vochtsensor is veranderd"
+      },
+      "tokens": [
+        {
+          "name": "old_value",
+          "type": "number",
+          "title": {
+            "en": "Old value",
+            "nl": "Oude waarde"
+          }
+        },
+        {
+          "name": "new_value",
+          "type": "number",
+          "title": {
+            "en": "New value",
+            "nl": "Nieuwe waarde"
+          }
+        }
+      ]
+    }
+  ]
+}

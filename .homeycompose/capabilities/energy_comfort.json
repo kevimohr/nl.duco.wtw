@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "nl": "Comforttemperatuur",
+    "en": "Comfort temperature"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "decimals": 1,
+  "units": {
+    "nl": "°C",
+    "en": "°C"
+  },
+  "icon": "/assets/capabilities/energy_comfort.svg"
+}

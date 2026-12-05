@@ -4,10 +4,10 @@ import DucoDevice from "./homey/DucoDevice";
 
 export default class NodeHelper {
 
-    static getDriverIdsForNodeType(type: string) : string[] {
+    static getDriverIdsForNodeType(type: string, subtype?: number) : string[] {
         switch (type) {
             case 'BOX':
-                return ['ducobox-silent-connect','ducobox-focus'];
+                return subtype === 17 ? ['ducobox-energy'] : subtype === undefined ? ['ducobox-silent-connect','ducobox-focus','ducobox-energy'] : ['ducobox-silent-connect','ducobox-focus'];
             case 'BSRH':
                 return ['humidity-box-sensor'];
             case 'BSCO2':
@@ -31,8 +31,8 @@ export default class NodeHelper {
         return [];
     }
 
-    static isMappedForDriver(type: string, driver: string) : boolean {
-        return this.getDriverIdsForNodeType(type).indexOf(driver) !== -1;
+    static isMappedForDriver(type: string, driver: string, subtype?: number) : boolean {
+        return this.getDriverIdsForNodeType(type, subtype).indexOf(driver) !== -1;
     }
 
     static getDucoNodeId(deviceId: string): number {

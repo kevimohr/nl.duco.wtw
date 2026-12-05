@@ -55,5 +55,25 @@
   },
   "1.13.2": {
     "en": "NEW: #12 - Support for multiple connectivity boards / boxes on one Homey instance\nFIX: #16 - CO2/RH not read for nodes on Communication Print (Sensor hardcoded to undefined)"
+  },
+  "0.2.0": {
+    "en": "Energy telemetry icons, comfort temperature, fan PWM and filter condition.",
+    "nl": "WTW-iconen, comforttemperatuur, ventilator-PWM en filterconditie."
+  },
+  "0.2.2": {
+    "en": "Single bypass status and filter time in days; based on 0.2.0.",
+    "nl": "Enkele bypassstatus en filtertijd in dagen; gebaseerd op 0.2.0."
+  },
+  "0.2.3": {
+    "en": "Add central ventilation override and automatic restore Flow actions.",
+    "nl": "Flow-acties voor centrale ventilatie en herstel automatische regeling."
+  },
+  "0.2.4": {
+    "en": "Add bathroom moisture detection and Flow cards.",
+    "nl": "Interne vochtsensor en Flow-kaarten toegevoegd."
+  },
+  "0.2.5": {
+    "en": "Add zone override Flow actions to CO2 controls.",
+    "nl": "Zone-override en herstel automatische regeling via CO₂-bedieningen."
   }
 }

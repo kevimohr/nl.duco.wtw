@@ -92,7 +92,7 @@ export default class DucoDriver extends Homey.Driver {
         }
 
         // get nodes and filter the nodes that can be handled by this driver
-        const nodes = (await ducoBoxInstance.ducoApi.getNodes()).filter(node => NodeHelper.isMappedForDriver(node.General.Type.Val, this.id));
+        const nodes = (await ducoBoxInstance.ducoApi.getNodes()).filter(node => NodeHelper.isMappedForDriver(node.General.Type.Val, this.id, node.General.SubType.Val));
 
         // convert each node to a homey device
         return nodes.map(node => {

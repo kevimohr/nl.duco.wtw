@@ -1,15 +1,15 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
-  "id": "nl.aartse.duco",
-  "version": "1.13.2",
+  "id": "nl.duco.wtw",
+  "version": "0.2.5",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
     "local"
   ],
   "name": {
-    "en": "DUCO",
-    "nl": "DUCO"
+    "en": "DUCO WTW",
+    "nl": "DUCO WTW"
   },
   "description": {
     "en": "Duco, a Home Of Oxygen for a World of Oxygen.",
@@ -711,6 +711,38 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=co2-valve"
+          }
+        ]
+      },
+      {
+        "id": "ducobox-energy__moisture_changed",
+        "title": {
+          "en": "Internal humidity sensor changed",
+          "nl": "Interne vochtsensor is veranderd"
+        },
+        "tokens": [
+          {
+            "name": "old_value",
+            "type": "number",
+            "title": {
+              "en": "Old value",
+              "nl": "Oude waarde"
+            }
+          },
+          {
+            "name": "new_value",
+            "type": "number",
+            "title": {
+              "en": "New value",
+              "nl": "Nieuwe waarde"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ducobox-energy"
           }
         ]
       },
@@ -2443,6 +2475,49 @@
         ]
       },
       {
+        "id": "ducobox-energy__filter_below",
+        "title": {
+          "en": "Remaining filter time !{{is|is not}} at or below [[limit]]",
+          "nl": "Resterende filtertijd !{{is|is niet}} maximaal [[limit]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ducobox-energy"
+          },
+          {
+            "name": "limit",
+            "type": "number",
+            "min": 0,
+            "max": 9999,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "ducobox-energy__moisture_above",
+        "title": {
+          "en": "Internal humidity sensor !{{is|is not}} above [[limit]]",
+          "nl": "Interne vochtsensor !{{is|is niet}} hoger dan [[limit]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ducobox-energy"
+          },
+          {
+            "name": "limit",
+            "type": "number"
+          }
+        ],
+        "titleFormatted": {
+          "en": "Internal humidity sensor !{{is|is not}} above [[limit]]",
+          "nl": "Interne vochtsensor !{{is|is niet}} hoger dan [[limit]]"
+        }
+      },
+      {
         "id": "ducobox-focus__ventilation_state_is",
         "title": {
           "en": "Ventilation state !{{is|isn't}} ...",
@@ -3951,6 +4026,45 @@
         ]
       },
       {
+        "id": "co2-room-sensor__set_zone_override",
+        "title": {
+          "en": "Set zone ventilation",
+          "nl": "Stel zoneventilatie in"
+        },
+        "titleFormatted": {
+          "en": "Set zone ventilation to [[level]] %",
+          "nl": "Stel zoneventilatie in op [[level]] %"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=co2-room-sensor"
+          },
+          {
+            "name": "level",
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "co2-room-sensor__restore_zone_auto",
+        "title": {
+          "en": "Restore automatic zone ventilation",
+          "nl": "Herstel automatische zoneventilatie"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=co2-room-sensor"
+          }
+        ]
+      },
+      {
         "id": "co2-valve__change_ventilation_state",
         "title": {
           "en": "Change ventilation state to",
@@ -4090,6 +4204,45 @@
                 }
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "ducobox-energy__set_override",
+        "title": {
+          "en": "Set central ventilation",
+          "nl": "Stel centrale ventilatie in"
+        },
+        "titleFormatted": {
+          "en": "Set central ventilation to [[level]] %",
+          "nl": "Stel centrale ventilatie in op [[level]] %"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ducobox-energy"
+          },
+          {
+            "name": "level",
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "step": 1
+          }
+        ]
+      },
+      {
+        "id": "ducobox-energy__restore_auto",
+        "title": {
+          "en": "Restore automatic central ventilation",
+          "nl": "Herstel automatische centrale ventilatie"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=ducobox-energy"
           }
         ]
       },
@@ -5165,6 +5318,74 @@
         }
       ],
       "name": {
+        "en": "DucoBox Energy",
+        "nl": "DucoBox Energy"
+      },
+      "class": "fan",
+      "capabilities": [
+        "measure_humidity",
+        "ventilation_mode",
+        "ventilation_flow_level_target",
+        "energy_oda",
+        "energy_sup",
+        "energy_eta",
+        "energy_eha",
+        "energy_supply_rpm",
+        "energy_exhaust_rpm",
+        "energy_filter",
+        "energy_efficiency",
+        "energy_bypass",
+        "energy_frost",
+        "energy_comfort",
+        "energy_supply_pwm",
+        "energy_exhaust_pwm",
+        "energy_moisture"
+      ],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/ducobox-energy/assets/images/small.png",
+        "large": "/drivers/ducobox-energy/assets/images/large.png",
+        "xlarge": "/drivers/ducobox-energy/assets/images/xlarge.png"
+      },
+      "capabilitiesOptions": {
+        "measure_humidity": {
+          "decimals": 1
+        },
+        "ventilation_flow_level_target": {
+          "title": {
+            "en": "Target ventilation",
+            "nl": "Gewenste ventilatie"
+          }
+        }
+      },
+      "id": "ducobox-energy"
+    },
+    {
+      "pair": [
+        {
+          "id": "list_ducoboxes",
+          "navigation": {
+            "next": "list_devices"
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_device"
+          }
+        },
+        {
+          "id": "add_device",
+          "template": "add_devices"
+        }
+      ],
+      "name": {
         "en": "DucoBox Focus",
         "nl": "DucoBox Focus"
       },
@@ -5499,6 +5720,298 @@
     }
   },
   "capabilities": {
+    "energy_bypass": {
+      "type": "enum",
+      "title": {
+        "en": "Bypass",
+        "nl": "Bypass"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/energy_bypass.svg",
+      "values": [
+        {
+          "id": "0",
+          "title": {
+            "en": "Inactive",
+            "nl": "Inactief"
+          }
+        },
+        {
+          "id": "1",
+          "title": {
+            "en": "Active",
+            "nl": "Actief"
+          }
+        }
+      ]
+    },
+    "energy_bypass_state": {
+      "type": "enum",
+      "title": {
+        "en": "Bypass",
+        "nl": "Bypass"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "values": [
+        {
+          "id": "zero",
+          "title": {
+            "en": "Inactive (0)",
+            "nl": "Inactief (0)"
+          }
+        },
+        {
+          "id": "other",
+          "title": {
+            "en": "Other status",
+            "nl": "Andere status"
+          }
+        }
+      ],
+      "icon": "/assets/capabilities/energy_bypass_state.svg"
+    },
+    "energy_comfort": {
+      "type": "number",
+      "title": {
+        "nl": "Comforttemperatuur",
+        "en": "Comfort temperature"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 1,
+      "units": {
+        "nl": "°C",
+        "en": "°C"
+      },
+      "icon": "/assets/capabilities/energy_comfort.svg"
+    },
+    "energy_efficiency": {
+      "type": "number",
+      "title": {
+        "en": "Temperature efficiency",
+        "nl": "Temperatuurrendement"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 1,
+      "units": {
+        "en": "%",
+        "nl": "%"
+      },
+      "icon": "/assets/capabilities/energy_efficiency.svg"
+    },
+    "energy_eha": {
+      "type": "number",
+      "title": {
+        "en": "Exhaust air",
+        "nl": "Afblaaslucht"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 1,
+      "units": {
+        "en": "°C",
+        "nl": "°C"
+      },
+      "icon": "/assets/capabilities/energy_eha.svg"
+    },
+    "energy_eta": {
+      "type": "number",
+      "title": {
+        "en": "Extract air",
+        "nl": "Afvoerlucht"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 1,
+      "units": {
+        "en": "°C",
+        "nl": "°C"
+      },
+      "icon": "/assets/capabilities/energy_eta.svg"
+    },
+    "energy_exhaust_pwm": {
+      "type": "number",
+      "title": {
+        "nl": "Afvoerventilator PWM",
+        "en": "Exhaust fan PWM"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 0,
+      "units": {
+        "nl": "%",
+        "en": "%"
+      },
+      "icon": "/assets/capabilities/energy_exhaust_pwm.svg"
+    },
+    "energy_exhaust_rpm": {
+      "type": "number",
+      "title": {
+        "en": "Exhaust fan",
+        "nl": "Afvoerventilator"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 0,
+      "units": {
+        "en": "rpm",
+        "nl": "rpm"
+      },
+      "icon": "/assets/capabilities/energy_exhaust_rpm.svg"
+    },
+    "energy_filter": {
+      "type": "number",
+      "title": {
+        "en": "Filter remaining time",
+        "nl": "Resterende filtertijd"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 0,
+      "icon": "/assets/capabilities/energy_filter.svg",
+      "units": {
+        "en": "days",
+        "nl": "dagen"
+      }
+    },
+    "energy_frost": {
+      "type": "boolean",
+      "title": {
+        "en": "Frost protection active",
+        "nl": "Vorstbeveiliging actief"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/capabilities/energy_frost.svg"
+    },
+    "energy_moisture": {
+      "type": "number",
+      "title": {
+        "en": "Internal humidity sensor",
+        "nl": "Interne vochtsensor"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 0,
+      "icon": "/assets/capabilities/energy_moisture.svg"
+    },
+    "energy_oda": {
+      "type": "number",
+      "title": {
+        "en": "Outdoor air",
+        "nl": "Buitenlucht"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 1,
+      "units": {
+        "en": "°C",
+        "nl": "°C"
+      },
+      "icon": "/assets/capabilities/energy_oda.svg"
+    },
+    "energy_override_auto": {
+      "type": "boolean",
+      "title": {
+        "en": "Restore automatic ventilation",
+        "nl": "Herstel automatische ventilatie"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "icon": "/assets/capabilities/energy_bypass.svg"
+    },
+    "energy_override_level": {
+      "type": "number",
+      "title": {
+        "en": "Manual ventilation",
+        "nl": "Handmatige ventilatie"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "slider",
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "decimals": 2,
+      "icon": "/assets/capabilities/energy_supply_pwm.svg"
+    },
+    "energy_sup": {
+      "type": "number",
+      "title": {
+        "en": "Supply air",
+        "nl": "Toevoerlucht"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 1,
+      "units": {
+        "en": "°C",
+        "nl": "°C"
+      },
+      "icon": "/assets/capabilities/energy_sup.svg"
+    },
+    "energy_supply_pwm": {
+      "type": "number",
+      "title": {
+        "nl": "Toevoerventilator PWM",
+        "en": "Supply fan PWM"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 0,
+      "units": {
+        "nl": "%",
+        "en": "%"
+      },
+      "icon": "/assets/capabilities/energy_supply_pwm.svg"
+    },
+    "energy_supply_rpm": {
+      "type": "number",
+      "title": {
+        "en": "Supply fan",
+        "nl": "Toevoerventilator"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "decimals": 0,
+      "units": {
+        "en": "rpm",
+        "nl": "rpm"
+      },
+      "icon": "/assets/capabilities/energy_supply_rpm.svg"
+    },
     "measure_sensor_air_quality_co2": {
       "type": "number",
       "title": {

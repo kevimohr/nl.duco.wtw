@@ -95,7 +95,7 @@ export default class DucoBoxInstance {
     }
 
     updateDriverByNode(node: NodeInterface) {
-        NodeHelper.getDriverIdsForNodeType(node.General.Type.Val).forEach((driverId: string) => {
+        NodeHelper.getDriverIdsForNodeType(node.General.Type.Val, node.General.SubType.Val).forEach((driverId: string) => {
             const driver = <DucoDriver>this.homey.drivers.getDriver(driverId);
             
             driver.setAvailable(this.ducoBox);

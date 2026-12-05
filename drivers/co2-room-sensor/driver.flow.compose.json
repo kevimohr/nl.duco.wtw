@@ -1,32 +1,60 @@
 {
   "triggers": [
     {
-      "$extends":"ventilation_state_changed",
+      "$extends": "ventilation_state_changed",
       "id": "co2-room-sensor__ventilation_state_changed"
     },
     {
-      "$extends":"ventilation_time_state_remain_changed",
+      "$extends": "ventilation_time_state_remain_changed",
       "id": "co2-room-sensor__ventilation_time_state_remain_changed"
     },
     {
-      "$extends":"ventilation_time_state_end_changed",
+      "$extends": "ventilation_time_state_end_changed",
       "id": "co2-room-sensor__ventilation_time_state_end_changed"
     },
     {
-      "$extends":"sensor_air_quality_co2_changed",
+      "$extends": "sensor_air_quality_co2_changed",
       "id": "co2-room-sensor__sensor_air_quality_co2_changed"
     }
   ],
   "conditions": [
     {
-      "$extends":"ventilation_state_is",
+      "$extends": "ventilation_state_is",
       "id": "co2-room-sensor__ventilation_state_is"
     }
   ],
   "actions": [
     {
-      "$extends":"change_ventilation_state",
+      "$extends": "change_ventilation_state",
       "id": "co2-room-sensor__change_ventilation_state"
+    },
+    {
+      "id": "co2-room-sensor__set_zone_override",
+      "title": {
+        "en": "Set zone ventilation",
+        "nl": "Stel zoneventilatie in"
+      },
+      "titleFormatted": {
+        "en": "Set zone ventilation to [[level]] %",
+        "nl": "Stel zoneventilatie in op [[level]] %"
+      },
+      "args": [
+        {
+          "name": "level",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "step": 1
+        }
+      ]
+    },
+    {
+      "id": "co2-room-sensor__restore_zone_auto",
+      "title": {
+        "en": "Restore automatic zone ventilation",
+        "nl": "Herstel automatische zoneventilatie"
+      },
+      "args": []
     }
   ]
 }

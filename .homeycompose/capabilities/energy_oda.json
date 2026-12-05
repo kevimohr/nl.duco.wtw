@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Outdoor air",
+    "nl": "Buitenlucht"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "decimals": 1,
+  "units": {
+    "en": "°C",
+    "nl": "°C"
+  },
+  "icon": "/assets/capabilities/energy_oda.svg"
+}

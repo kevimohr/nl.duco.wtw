@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "nl": "Afvoerventilator PWM",
+    "en": "Exhaust fan PWM"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "decimals": 0,
+  "units": {
+    "nl": "%",
+    "en": "%"
+  },
+  "icon": "/assets/capabilities/energy_exhaust_pwm.svg"
+}

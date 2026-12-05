@@ -16,6 +16,9 @@ export default class DucoCommunicationPrintApi implements DucoApi {
         this.httpClient = new HttpClient(homey, ducoBox.hostname, ducoBox.useHttps);
     }
 
+    private comfortTemperature?: number;
+    private configReadAt = 0;
+
     async getNodes() : Promise<NodeInterface[]> {
         const response = await this.httpClient.get('/nodelist');
                 
@@ -26,10 +29,48 @@ export default class DucoCommunicationPrintApi implements DucoApi {
             const response  = await this.httpClient.get('/nodeinfoget?node=' + node);
                 
             const result = JSON.parse(response) as NodeInfoGet;
-            nodes.push(this.toNodeInterface(result));
+            const mapped = this.toNodeInterface(result);
+            if (result.devtype === 'BOX' && result.subtype === 17) {
+                try {
+                    mapped.Energy = JSON.parse(await this.httpClient.get('/boxinfoget'));
+                    if (Date.now() - this.configReadAt >= 300000) {
+                        this.configReadAt = Date.now();
+                        try {
+                            const config = JSON.parse(await this.httpClient.get('/boxconfigget'));
+                            const value = config.Energy?.ComfortTemperature?.Val;
+                            this.comfortTemperature = typeof value === 'number' && Number.isFinite(value) ? value : undefined;
+                        } catch (error) {
+                            this.comfortTemperature = undefined;
+                            this.httpClient.homey.error('Energy configuration unavailable', error);
+                        }
+                    }
+                    if (mapped.Energy) mapped.Energy.ComfortTemperature = this.comfortTemperature;
+                } catch (error) {
+                    this.httpClient.homey.error('Energy telemetry unavailable', error);
+                }
+            }
+            nodes.push(mapped);
         }
 
+        // Reuse the humidity node already read in this polling cycle.
+        for (const box of nodes) {
+            if (!box.Energy) continue;
+            const sensor = nodes.find(n => n.General.Type.Val === 'UCRH' &&
+                n.General.Parent.Val === box.Node && n.Node === 58);
+            const value = sensor?.Sensor?.IaqRh?.Val;
+            if (typeof value === 'number' && Number.isFinite(value)) box.Energy.MoistureDetection = value;
+        }
         return nodes;
+    }
+
+    async setOverride(nodeId: number, value: number): Promise<void> {
+        if (!Number.isInteger(value) || (value !== 255 && (value < 0 || value > 100))) {
+            throw new Error('Invalid override value');
+        }
+        const response = await this.httpClient.get('/nodesetoverrule?node=' + nodeId + '&value=' + value);
+        if (response.trim() !== 'SUCCESS') {
+            throw new Error('Override response: ' + response);
+        }
     }
 
     async postNodeAction(nodeId: number, postData: PostNodeAction) : Promise<void> {

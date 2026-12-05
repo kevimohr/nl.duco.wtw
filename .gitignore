@@ -2,3 +2,9 @@
 /node_modules/
 /.homeybuild/
 .DS_Store
+# macOS, backups and temporary files
+.DS_Store
+**/.DS_Store
+*.bak
+*.orig
+*~

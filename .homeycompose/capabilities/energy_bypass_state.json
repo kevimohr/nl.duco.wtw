@@ -1,0 +1,27 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Bypass",
+    "nl": "Bypass"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "values": [
+    {
+      "id": "zero",
+      "title": {
+        "en": "Inactive (0)",
+        "nl": "Inactief (0)"
+      }
+    },
+    {
+      "id": "other",
+      "title": {
+        "en": "Other status",
+        "nl": "Andere status"
+      }
+    }
+  ],
+  "icon": "/assets/capabilities/energy_bypass_state.svg"
+}

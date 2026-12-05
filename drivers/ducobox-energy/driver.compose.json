@@ -1,0 +1,51 @@
+{
+  "name": {
+    "en": "DucoBox Energy",
+    "nl": "DucoBox Energy"
+  },
+  "class": "fan",
+  "capabilities": [
+    "measure_humidity",
+    "ventilation_mode",
+    "ventilation_flow_level_target",
+    "energy_oda",
+    "energy_sup",
+    "energy_eta",
+    "energy_eha",
+    "energy_supply_rpm",
+    "energy_exhaust_rpm",
+    "energy_filter",
+    "energy_efficiency",
+    "energy_bypass",
+    "energy_frost",
+    "energy_comfort",
+    "energy_supply_pwm",
+    "energy_exhaust_pwm",
+    "energy_moisture"
+  ],
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "$extends": [
+    "default_pair"
+  ],
+  "capabilitiesOptions": {
+    "measure_humidity": {
+      "decimals": 1
+    },
+    "ventilation_flow_level_target": {
+      "title": {
+        "en": "Target ventilation",
+        "nl": "Gewenste ventilatie"
+      }
+    }
+  }
+}

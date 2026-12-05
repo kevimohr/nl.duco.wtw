@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Temperature efficiency",
+    "nl": "Temperatuurrendement"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "decimals": 1,
+  "units": {
+    "en": "%",
+    "nl": "%"
+  },
+  "icon": "/assets/capabilities/energy_efficiency.svg"
+}

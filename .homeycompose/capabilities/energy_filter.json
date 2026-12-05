@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Filter remaining time",
+    "nl": "Resterende filtertijd"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "decimals": 0,
+  "icon": "/assets/capabilities/energy_filter.svg",
+  "units": {
+    "en": "days",
+    "nl": "dagen"
+  }
+}

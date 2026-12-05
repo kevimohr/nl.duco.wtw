@@ -1,14 +1,14 @@
 {
-  "id": "nl.aartse.duco",
-  "version": "1.13.2",
+  "id": "nl.duco.wtw",
+  "version": "0.2.5",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
     "local"
   ],
   "name": {
-    "en": "DUCO",
-    "nl": "DUCO"
+    "en": "DUCO WTW",
+    "nl": "DUCO WTW"
   },
   "description": {
     "en": "Duco, a Home Of Oxygen for a World of Oxygen.",

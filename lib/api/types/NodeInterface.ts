@@ -2,6 +2,7 @@ export = NodeInterface;
 
 interface NodeInterface {
     Node: number;
+    Energy?: { EnergyInfo?: Record<string, number | boolean>; EnergyFan?: Record<string, number>; ComfortTemperature?: number; MoistureDetection?: number };
     General: {
         Type: {
             Val: string;
